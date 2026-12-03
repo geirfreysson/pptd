@@ -253,7 +253,8 @@ applied with `nativeTheme.themeSource`, so `index.html` switches its colour toke
   and never by watching a folder. A run that wrote files but left no deck on screen gets one
   reminder before it ends. It also reports each prompt and the end of each run, for the
   prompt history. Claude Code does this with `UserPromptSubmit`/`PostToolUse`/`Stop` hooks;
-  pi with the extension below.
+  pi with the extension below. pi runs on Electron in Node mode; on macOS on the Helper
+  app's binary (`nodeBinary()`), which has no Dock icon.
 - `agent/pi/pptd-extension.js`: the pi extension that adds the slide note to each prompt,
   reports written files, bash runs, prompts, messages sent mid-run and run ends, asks the app
   before a run settles whether to remind the agent (`agent_before_settle`), draws PPTD's

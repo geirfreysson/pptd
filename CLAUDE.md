@@ -44,7 +44,9 @@ When a change alters behaviour, update the docs in the same change:
 - **pi is vendored** in `vendor/pi` (own `package.json` + lockfile; `node_modules` is not in
   git). It runs on the app's Electron binary with `ELECTRON_RUN_AS_NODE=1`, so it needs
   Node >= the version pi's `engines` asks for; check `process.versions.node` when bumping
-  either. To update pi: change the version in `vendor/pi/package.json`, run
+  either. On macOS anything run in Node mode (pi, the login helper, the agent's `node`
+  shim) uses the Helper app's binary (`nodeBinary()` in `lib/agent.js`): started from the
+  app, the main binary registers as a foreground app and shows a Dock icon. To update pi: change the version in `vendor/pi/package.json`, run
   `npm install --prefix vendor/pi --ignore-scripts`, and commit the new lockfile. Pi's npm
   packages carry no LICENSE file, so its MIT notice is kept in `vendor/pi/LICENSE` (shipped as
   `pi/LICENSE`, checked by `verify-release-bundle.mjs`); if pi's licence or copyright line
